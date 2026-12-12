@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MEH AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090e19;color:white;font-family:Arial}
+header{padding:20px;background:#111b2d;border-bottom:1px solid #263954}
+h2{margin:0;color:#55baff}
+main{max-width:700px;margin:auto;padding:18px}
+#chat{height:65vh;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.msg{padding:13px;border-radius:14px;max-width:85%;line-height:1.5}
+.ai{background:#182941;align-self:flex-start}
+.user{background:#1765a5;align-self:flex-end}
+footer{position:fixed;bottom:0;left:0;width:100%;padding:12px;background:#101a2a;display:flex;gap:8px}
+input{flex:1;min-width:0;padding:14px;border:1px solid #34506f;border-radius:12px;background:#182941;color:white}
+button{border:0;border-radius:12px;padding:14px;background:#1689e8;color:white;font-weight:bold}
+small{color:#8fa7c5}
+</style>
+</head>
+<body>
+<header>
+<h2>🤖 MEH AI</h2>
+<small>Minecraft Intelligence Assistant</small>
+</header>
+<main>
+<div id="chat">
+<div class="msg ai">Merhaba! Ben MEH AI. Minecraft hakkında ne öğrenmek istiyorsun? ⛏️</div>
+</div>
+</main>
+<footer>
+<input id="message" placeholder="Bir mesaj yaz...">
+<button onclick="send()">Gönder</button>
+</footer>
+<script>
+function send(){
+ const input=document.getElementById('message');
+ const chat=document.getElementById('chat');
+ const value=input.value.trim();
+ if(!value)return;
+ const user=document.createElement('div');
+ user.className='msg user';
+ user.textContent=value;
+ chat.appendChild(user);
+ const ai=document.createElement('div');
+ ai.className='msg ai';
+ ai.textContent='Mesajını aldım! Gerçek yapay zekâ bağlantısı henüz kurulmadı.';
+ chat.appendChild(ai);
+ input.value='';
+ chat.scrollTop=chat.scrollHeight;
+}
+</script>
+</body>
+</html>
